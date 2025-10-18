@@ -1,0 +1,159 @@
+/* تنظیمات عمومی و فونت (مثلاً فونت‌های فارسی مناسب) */
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    /* پس‌زمینه ملایم با گرادیانت (آبی روشن و صورتی ملایم) */
+    background-image: linear-gradient(135deg, #f0f8ff, #fff0f5);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Vazirmatn', sans-serif;
+    color: #333; /* رنگ متن تیره ملایم */
+    overflow: hidden; /* جلوگیری از اسکرول به دلیل انیمیشن قلب */
+}
+
+.birthday-card {
+    background-color: rgba(255, 255, 255, 0.9); /* پس‌زمینه شفاف‌تر برای کادر اصلی */
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    max-width: 800px;
+    width: 90%;
+    text-align: center;
+    position: relative;
+    z-index: 10;
+    overflow: hidden; /* برای محدود کردن محتوا */
+}
+
+/* استایل‌دهی به بخش‌های متنی */
+header h1 {
+    color: #e91e63; /* رنگ صورتی پررنگ برای عنوان */
+    font-size: 2.5em;
+    margin-bottom: 10px;
+}
+
+header h2 {
+    color: #ffb74d; /* رنگ طلایی/نارنجی ملایم */
+    font-size: 1.5em;
+    margin-bottom: 25px;
+}
+
+.message p {
+    font-size: 1.1em;
+    line-height: 1.8;
+    margin: 15px 0;
+}
+
+.message .special-wish {
+    font-style: italic;
+    color: #03a9f4; /* رنگ آبی برای آرزوی خاص */
+    font-weight: 700;
+    margin-top: 25px;
+}
+
+.signature {
+    margin-top: 40px;
+    font-size: 1.2em;
+    color: #6a1b9a; /* رنگ بنفش برای امضا */
+    border-top: 1px dashed #ccc;
+    padding-top: 15px;
+}
+
+ندا خوش‌خو, [18.10.25 16:15]
+/* استایل‌دهی به تصویر */
+.image-container {
+    /* عرض کانتینر را تا ۸۰ درصد محدود می‌کنیم تا خیلی عریض نشود */
+    width: 80%; 
+    max-width: 600px; /* حداکثر عرض را مشخص می‌کنیم */
+    height: auto; /* ارتفاع را اتوماتیک می‌گذاریم */
+    /* خطوط زیر را همانطور که هستند حفظ می‌کنیم */
+    overflow: hidden; 
+    border-radius: 10px;
+    margin: 20px auto;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+.image-container img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    /* این خط باعث می‌شود تمام تصویر دیده شود و فضا را پر کند */
+    object-fit: contain; 
+    /* اگر فضای خالی در بالا و پایین (یا چپ و راست) تصویر ایجاد شد، این تنظیمات برای آن است */
+    background-color: #f0f0f0; /* رنگ ملایم برای فضای خالی احتمالی */
+}
+
+/* -------------------- انیمیشن قلب‌های متحرک -------------------- */
+
+.animated-hearts {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* اجازه می‌دهد روی محتوای زیر کلیک شود */
+    z-index: 5;
+}
+
+.heart {
+    position: absolute;
+    bottom: -10vh; /* شروع از پایین صفحه */
+    width: 25px;
+    height: 25px;
+    background: #ff69b4; /* رنگ صورتی گرم */
+    transform: rotate(-45deg);
+    opacity: 0;
+    
+    /* انیمیشن اصلی قلب */
+    animation: floatUp 8s infinite ease-in-out;
+}
+
+.heart::before,
+.heart::after {
+    content: '';
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: #ff69b4;
+}
+
+.heart::before {
+    top: -50%;
+    left: 0;
+}
+
+.heart::after {
+    left: 50%;
+    top: 0;
+}
+
+/* توزیع کردن قلب‌ها با تأخیر و موقعیت‌های متفاوت */
+.heart:nth-child(1) { left: 10%; animation-delay: 0s; animation-duration: 6s; }
+.heart:nth-child(2) { left: 25%; animation-delay: 1.5s; animation-duration: 8s; }
+.heart:nth-child(3) { left: 50%; animation-delay: 3s; animation-duration: 7s; }
+.heart:nth-child(4) { left: 70%; animation-delay: 4.5s; animation-duration: 9s; }
+.heart:nth-child(5) { left: 85%; animation-delay: 6s; animation-duration: 5s; }
+
+
+/* تعریف کی‌فریم‌های انیمیشن حرکت به سمت بالا */
+@keyframes floatUp {
+    0% {
+        transform: translate(0, 0) rotate(-45deg);
+        opacity: 0;
+    }
+    50% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translate(0, -100vh) rotate(-45deg); /* حرکت به بالای صفحه */
+        opacity: 0;
+    }
+}
